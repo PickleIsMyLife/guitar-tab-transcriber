@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Guitar Tab Transcriber</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">🎸</span>
+    <span class="brand-name">Tab<span class="accent">Forge</span></span>
+  </div>
+  <span class="badge">Demucs + Basic&nbsp;Pitch AI</span>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Превращай треки в табулатуры <span class="accent">за секунды</span></h1>
+    <p class="subtitle">Загрузи MP3 или WAV — нейросеть выделит гитарную партию, распознает ноты
+      и построит табулатуру с настоящим ритмом: паузами, аккордами и тактами.</p>
+  </section>
+
+  <section class="card uploader" id="uploader">
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" accept=".mp3,.wav,.flac,.m4a" hidden>
+      <div class="dropzone-icon">🎵</div>
+      <p class="dropzone-title">Перетащи аудиофайл сюда</p>
+      <p class="dropzone-hint">или <span class="link">выбери файл</span> — MP3, WAV, FLAC, M4A</p>
+    </div>
+
+    <div class="file-chip" id="fileChip" hidden>
+      <span class="file-chip-icon">🎧</span>
+      <div class="file-chip-info">
+        <span class="file-chip-name" id="fileChipName"></span>
+        <span class="file-chip-size" id="fileChipSize"></span>
+      </div>
+      <button class="icon-btn" id="fileChipRemove" title="Убрать файл">✕</button>
+    </div>
+
+    <div class="uploader-actions">
+      <button class="btn btn-primary" id="uploadBtn" disabled>
+        <span class="btn-spinner" hidden></span>
+        <span class="btn-label">⚡ Разбить на табы</span>
+      </button>
+      <button class="btn btn-ghost btn-danger" id="cancelBtn" hidden>Отменить</button>
+    </div>
+  </section>
+
+  <section class="card stepper-card" id="progressCard" hidden>
+    <ol class="stepper" id="stepper">
+      <li class="step" data-step="1"><span class="step-dot"><span class="step-num">1</span><span class="step-check">✓</span></span><span class="step-label">Demucs</span></li>
+      <li class="step" data-step="2"><span class="step-dot"><span class="step-num">2</span><span class="step-check">✓</span></span><span class="step-label">Basic Pitch</span></li>
+      <li class="step" data-step="3"><span class="step-dot"><span class="step-num">3</span><span class="step-check">✓</span></span><span class="step-label">Ритм</span></li>
+      <li class="step" data-step="4"><span class="step-dot"><span class="step-num">4</span><span class="step-check">✓</span></span><span class="step-label">Готово</span></li>
+    </ol>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <p id="statusText">Ожидание...</p>
+  </section>
+
+  <section class="card result-card" id="resultCard" hidden>
+    <div class="result-header">
+      <div class="result-title">
+        <span class="result-icon">✅</span>
+        <div>
+          <h2>Табулатура готова</h2>
+          <span class="bpm-pill" id="bpmText"></span>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-ghost" id="copyBtn">📋 Копировать</button>
+        <button class="btn btn-ghost" id="downloadTxtBtn">💾 .txt</button>
+        <button class="btn btn-ghost" id="downloadGpBtn" hidden>🎸 .gp5</button>
+        <button class="btn btn-primary" id="restartBtn">🔁 Новый файл</button>
+      </div>
+    </div>
+    <div class="preview-player" id="previewPlayer" hidden>
+      <audio id="previewAudio" controls preload="none"></audio>
+      <span class="preview-hint">Синтезированное превью — чистые тона по распознанным нотам, не звук настоящей гитары. Помогает на слух проверить, верно ли распознались ноты.</span>
+    </div>
+    <div class="tab-scroll">
+      <pre id="tabOutput"></pre>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">Работает локально на вашей машине — файлы никуда не отправляются, кроме этого сервера.</footer>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
